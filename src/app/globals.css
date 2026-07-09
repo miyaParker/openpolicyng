@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-neue-montreal), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-neue-montreal), sans-serif;
+  --font-headline: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-neue-montreal), monospace;
+
+  /* Brand green — dark anchor (nav text, footer, primary pill buttons) */
+  --color-green-900: #16281f;
+  --color-green-700: #234636;
+  --color-green-100: #e7f2e1;
+
+  /* Vivid lively green — the "focus on green" accent for actives/highlights/CTAs */
+  --color-grass-500: #3fae54;
+  --color-grass-600: #2f8f42;
+  --color-grass-100: #ddf2d8;
+
+  /* Secondary warm accent, used sparingly against green (mirrors the reference's one bright accent per section) */
+  --color-brass-500: #e0a83a;
+  --color-brass-100: #fcf1de;
+
+  /* Rotating pastel section canvases, one per page — the "lively colorful" full-bleed backgrounds */
+  --color-canvas-mint: #e7f2e1;
+  --color-canvas-yellow: #fbf0c6;
+  --color-canvas-peach: #f7dcc3;
+  --color-canvas-blush: #fadde2;
+  --color-canvas-sky: #dceef0;
+  --color-canvas-cloud: #f1f3ee;
+  --color-canvas-cream: #faf3e3;
+
+  /* Deeper cream for cards against the pale canvas-cream section (mirrors lilac-600) */
+  --color-cream-600: #f3e8cc;
+
+  /* Deeper blush for cards against the pale canvas-blush section */
+  --color-blush-600: #f2c7d3;
+
+  /* Deeper mint for cards against the pale canvas-mint section */
+  --color-mint-600: #cfe6c4;
+  --color-canvas-pink: #ffdce0;
+  --color-canvas-lilac: #e6dcf5;
+
+  /* Deeper lilac for the sector-card hover state, against the pale canvas-lilac section */
+  --color-lilac-600: #C7AFD4;
+
+  /* A more saturated blue for sections that need real color punch (vs. the pale canvas-sky) */
+  --color-canvas-azure: #b9dcf0;
+
+  --color-status-active: #2f8f42;
+  --color-status-superseded: #c24138;
+
+  --color-ink-900: #15201b;
+  --color-ink-500: #5c6d63;
+  --color-ink-200: #dbe6de;
+  --color-ink-100: #eef1ec;
+}
+
+@layer utilities {
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+}
+
+/* Some sections (the About/Contribute horizontal scroller) temporarily size wider than
+   the viewport while pinned; keep that contained instead of letting it spawn a page-level
+   horizontal scrollbar. */
+/* Only html, not body — setting overflow-x on both makes each compute an implicit
+   overflow-y: auto (per the CSS overflow spec), turning body into its own scroll
+   container nested inside html's. That breaks position: sticky for anything inside it,
+   since it ends up stuck relative to a box that never actually scrolls. */
+html {
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e7f2e1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3fae54;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #16281f;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3fae54 #e7f2e1;
+}
+
+.font-headline {
+  letter-spacing: -0.02em;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
